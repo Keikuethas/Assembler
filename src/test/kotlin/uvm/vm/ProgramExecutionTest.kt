@@ -42,6 +42,22 @@ class ProgramExecutionTest {
         assertEquals(0, machine.memory.readWord(3072))
     }
 
+    @Test
+    fun `negate program stores opposite values`() {
+        val machine = executeProgram("negate-values.csv")
+        assertEquals(-5, machine.memory.readWord(1024))
+        assertEquals(-12, machine.memory.readWord(1028))
+        assertEquals(0, machine.memory.readWord(1032))
+    }
+
+    @Test
+    fun `negate program works with value read from memory`() {
+        val machine = executeProgram("negate-values.csv")
+        assertEquals(5, machine.memory.readWord(1040))
+        assertEquals(-5, machine.memory.readWord(1044))
+        assertTrue(machine.operandStack.isEmpty())
+    }
+
     private companion object {
         const val EXAMPLES = "examples"
         const val VECTOR_SIZE = 6

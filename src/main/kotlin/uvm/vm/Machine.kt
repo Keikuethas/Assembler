@@ -60,7 +60,7 @@ class Machine(
             is LoadConstCommand -> operandStack.push(command.value)
             is LoadMemCommand -> operandStack.push(memory.readWord(command.address))
             is StoreMemCommand -> store(command)
-            NegCommand -> operandStack.push(negate(operandStack.pop()))
+            NegCommand -> operandStack.push(Alu.negate(operandStack.pop()))
         }
     }
 
@@ -68,12 +68,5 @@ class Machine(
         val value = operandStack.pop()
         val address = operandStack.pop() + command.offset
         memory.writeWord(address, value)
-    }
-
-    private fun negate(value: Int): Int {
-        if (value == Int.MIN_VALUE) {
-            throw UvmException("unary minus overflow for value $value")
-        }
-        return -value
     }
 }
