@@ -12,11 +12,14 @@ object Main {
     /** Имя приложения-ассемблера. */
     const val ASSEMBLER = "assembler"
 
+    /** Имя приложения-интерпретатора. */
+    const val INTERPRETER = "interpreter"
+
     private const val COMMAND_OFFSET = 1
 
     private const val USAGE: String = "usage: uvm <command> [options]"
 
-    private const val COMMANDS: String = "commands: assembler"
+    private const val COMMANDS: String = "commands: $ASSEMBLER, $INTERPRETER"
 
     /**
      * Запускает выбранное приложение.
@@ -28,6 +31,7 @@ object Main {
         val arguments = args.drop(COMMAND_OFFSET).toTypedArray()
         when (args.firstOrNull()) {
             ASSEMBLER -> AssemblerMain.main(arguments)
+            INTERPRETER -> InterpreterMain.main(arguments)
             else -> printUsage()
         }
     }

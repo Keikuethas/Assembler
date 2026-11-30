@@ -1,0 +1,39 @@
+# Копирование массива из адреса 1024 в адрес 2048.
+# Исходный массив: 10, 20, 30, 40, 50, 60 (по 4 байта на элемент).
+load_const,1024
+load_const,10
+store_mem,0
+load_const,1024
+load_const,20
+store_mem,4
+load_const,1024
+load_const,30
+store_mem,8
+load_const,1024
+load_const,40
+store_mem,12
+load_const,1024
+load_const,50
+store_mem,16
+load_const,1024
+load_const,60
+store_mem,20
+# Перенос элементов в область, начиная с адреса 2048.
+load_const,2048
+load_mem,1024
+store_mem,0
+load_const,2048
+load_mem,1028
+store_mem,4
+load_const,2048
+load_mem,1032
+store_mem,8
+load_const,2048
+load_mem,1036
+store_mem,12
+load_const,2048
+load_mem,1040
+store_mem,16
+load_const,2048
+load_mem,1044
+store_mem,20
