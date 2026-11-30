@@ -1,0 +1,45 @@
+# Пример 2. Матрица 2x3 по адресу 2048: 1, 2, 3, 4, 5, 6.
+# Вычисляется матрица противоположных значений на месте:
+# -1, -2, -3, -4, -5, -6.
+load_const,2048
+load_const,1
+store_mem,0
+load_const,2048
+load_const,2
+store_mem,4
+load_const,2048
+load_const,3
+store_mem,8
+load_const,2048
+load_const,4
+store_mem,12
+load_const,2048
+load_const,5
+store_mem,16
+load_const,2048
+load_const,6
+store_mem,20
+load_const,2048
+load_mem,2048
+neg
+store_mem,0
+load_const,2048
+load_mem,2052
+neg
+store_mem,4
+load_const,2048
+load_mem,2056
+neg
+store_mem,8
+load_const,2048
+load_mem,2060
+neg
+store_mem,12
+load_const,2048
+load_mem,2064
+neg
+store_mem,16
+load_const,2048
+load_mem,2068
+neg
+store_mem,20

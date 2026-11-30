@@ -1,0 +1,39 @@
+# Пример 3. Обращение массива из 6 элементов.
+# Исходные данные по адресу 1536: 11, 22, 33, 44, 55, 66.
+# Результат в обратном порядке по адресу 2048: 66, 55, 44, 33, 22, 11.
+load_const,1536
+load_const,11
+store_mem,0
+load_const,1536
+load_const,22
+store_mem,4
+load_const,1536
+load_const,33
+store_mem,8
+load_const,1536
+load_const,44
+store_mem,12
+load_const,1536
+load_const,55
+store_mem,16
+load_const,1536
+load_const,66
+store_mem,20
+load_const,2048
+load_mem,1556
+store_mem,0
+load_const,2048
+load_mem,1552
+store_mem,4
+load_const,2048
+load_mem,1548
+store_mem,8
+load_const,2048
+load_mem,1544
+store_mem,12
+load_const,2048
+load_mem,1540
+store_mem,16
+load_const,2048
+load_mem,1536
+store_mem,20
