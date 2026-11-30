@@ -63,7 +63,8 @@ class SourceParser {
         val isHex = text.startsWith(AssemblyFormat.HEX_PREFIX)
         val digits = if (isHex) text.substring(AssemblyFormat.HEX_PREFIX.length) else text
         val radix = if (isHex) AssemblyFormat.HEX_RADIX else AssemblyFormat.DECIMAL_RADIX
-        val value = digits.toLongOrNull(radix) ?: throw position.fail("operand is not a number: $text")
+        val value = digits.toLongOrNull(radix)
+            ?: throw position.fail("operand is not a number: $text")
         return checkOperand(value, position)
     }
 

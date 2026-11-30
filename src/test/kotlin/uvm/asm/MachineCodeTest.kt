@@ -10,7 +10,8 @@ import kotlin.test.assertEquals
 
 class MachineCodeTest {
 
-    private fun bytes(vararg values: Int): ByteArray = ByteArray(values.size) { values[it].toByte() }
+    private fun bytes(vararg values: Int): ByteArray =
+        ByteArray(values.size) { index -> values[index].toByte() }
 
     @Test
     fun `load_const matches specification test`() {

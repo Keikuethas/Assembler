@@ -182,7 +182,7 @@ gradlew.bat test
 
 ## 6. Примеры использования
 
-Проверка команд из спецификации УВМ:
+### Проверка команд из спецификации УВМ
 
 ```
 run.bat assembler --input tests\programs\spec-commands.csv --test
@@ -196,6 +196,59 @@ run.bat assembler --input tests\programs\spec-commands.csv --test
 3: store_mem (A = 14 (bits 0-3), B = 191 (bits 4-11))
 4: neg (A = 11 (bits 0-3))
 ```
+
+### Тестовая задача: унарный минус над вектором длины 9
+
+Программа `examples/negate-vector.csv` заполняет вектор из 9 элементов по
+адресу `1024`, затем поэлементно применяет унарный минус и записывает
+результат обратно в исходный вектор.
+
+```
+run.bat assembler --input examples\negate-vector.csv --output build\vector.bin
+run.bat interpreter --input build\vector.bin --output build\vector.json --range 1024:1060
+```
+
+Ожидаемый дамп:
+
+```json
+{
+  "from": 1024,
+  "to": 1060,
+  "wordSize": 4,
+  "words": [
+    {"address": 1024, "value": -5},
+    {"address": 1028, "value": 8},
+    {"address": 1032, "value": -12},
+    {"address": 1036, "value": 0},
+    {"address": 1040, "value": 1},
+    {"address": 1044, "value": -64},
+    {"address": 1048, "value": 37},
+    {"address": 1052, "value": -2},
+    {"address": 1056, "value": 100}
+  ]
+}
+```
+
+### Три примера программ
+
+| Файл                       | Данные                                   | Результат                        |
+|----------------------------|------------------------------------------|----------------------------------|
+| `examples/negate-vector.csv` | вектор из 9 элементов, адрес `1024`      | элементы с обратным знаком       |
+| `examples/negate-matrix.csv` | матрица 2x3, адрес `2048`                | матрица противоположных значений |
+| `examples/mirror-array.csv`  | массив из 6 элементов, адрес `1536`      | обратный порядок по адресу `2048` |
+
+Матрица и массив проверяются командами:
+
+```
+run.bat assembler --input examples\negate-matrix.csv --output build\matrix.bin
+run.bat interpreter --input build\matrix.bin --output build\matrix.json --range 2048:2072
+
+run.bat assembler --input examples\mirror-array.csv --output build\mirror.bin
+run.bat interpreter --input build\mirror.bin --output build\mirror.json --range 2048:2072
+```
+
+Ожидаемые значения дампов: `-1, -2, -3, -4, -5, -6` по адресам
+`2048…2068` и `66, 55, 44, 33, 22, 11` по адресам `2048…2068`.
 
 ## 7. Документация кода
 

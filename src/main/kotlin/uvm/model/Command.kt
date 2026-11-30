@@ -36,7 +36,10 @@ sealed interface Command {
     fun encode(): Int = fields.fold(0) { word, field -> word or field.range.place(field.value) }
 
     /** Описание команды вида `load_const (A = 1 (bits 0-3), B = 479 (bits 4-26))`. */
-    fun describe(): String = "$mnemonic (${fields.joinToString(separator = ", ") { it.describe() }})"
+    fun describe(): String {
+        val described = fields.joinToString(separator = ", ") { it.describe() }
+        return "$mnemonic ($described)"
+    }
 }
 
 /**

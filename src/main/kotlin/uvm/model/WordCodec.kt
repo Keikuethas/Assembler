@@ -20,7 +20,8 @@ object WordCodec {
      * @param word машинное слово.
      * @return байты слова, начиная с младшего.
      */
-    fun toBytes(word: Int): ByteArray = ByteArray(Layout.WORD_BYTES) { place -> byteOf(word, place) }
+    fun toBytes(word: Int): ByteArray =
+        ByteArray(Layout.WORD_BYTES) { place -> byteOf(word, place) }
 
     /**
      * Собирает машинное слово из байтов.
