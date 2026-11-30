@@ -1,15 +1,18 @@
 package uvm.cli
 
 import java.io.PrintStream
+import java.nio.file.Files
 import java.nio.file.Path
 import uvm.asm.Assembler
+import uvm.asm.CodePrinter
 import uvm.asm.IrPrinter
+import uvm.asm.MachineCode
 
 /**
  * Точка входа ассемблера УВМ.
  *
- * Ассемблер читает программу на языке ассемблера и в тестовом режиме
- * печатает её промежуточное представление.
+ * Ассемблер читает программу на языке ассемблера, формирует машинный код,
+ * записывает его в двоичный файл и печатает размер результата.
  */
 object AssemblerMain {
 
@@ -27,7 +30,7 @@ object AssemblerMain {
 
     /** Строка справки по аргументам ассемблера. */
     const val USAGE: String =
-        "usage: assembler --input <file.csv> [--output <file.bin>] [--test] [--help]"
+        "usage: assembler --input <file.csv> --output <file.bin> [--test] [--help]"
 
     private val VALUED_OPTIONS = setOf(INPUT, OUTPUT)
     private val FLAG_OPTIONS = setOf(TEST, HELP)
@@ -47,8 +50,12 @@ object AssemblerMain {
             return
         }
         val commands = Assembler().assembleFile(Path.of(options.requireValue(INPUT)))
+        val code = MachineCode.encode(commands)
+        Files.write(Path.of(options.requireValue(OUTPUT)), code)
         if (options.has(TEST)) {
             IrPrinter.print(commands, out)
+            CodePrinter.print(code, out)
         }
+        out.println("program size: ${code.size} bytes")
     }
 }
