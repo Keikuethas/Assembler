@@ -1,6 +1,6 @@
 @echo off
-rem Сборка проекта и запуск CLI УВМ.
-rem Пример: run.bat assembler --input examples\negate-vector.csv --output build\negate.bin
+rem Build the project and run the UVM CLI.
+rem Example: run.bat assembler --input examples\negate-vector.csv --output build\negate.bin
 setlocal
 set "ROOT=%~dp0"
 
