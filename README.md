@@ -185,7 +185,7 @@ gradlew.bat test
 ### Проверка команд из спецификации УВМ
 
 ```
-run.bat assembler --input tests\programs\spec-commands.csv --test
+run.bat assembler --input tests\programs\spec-commands.csv --output build\spec.bin --test
 ```
 
 Ожидаемый вывод:
@@ -195,6 +195,11 @@ run.bat assembler --input tests\programs\spec-commands.csv --test
 2: load_mem (A = 4 (bits 0-3), B = 1004 (bits 4-24))
 3: store_mem (A = 14 (bits 0-3), B = 191 (bits 4-11))
 4: neg (A = 11 (bits 0-3))
+1: 0xF1, 0x1D, 0x00, 0x00
+2: 0xC4, 0x3E, 0x00, 0x00
+3: 0xFE, 0x0B, 0x00, 0x00
+4: 0x0B, 0x00, 0x00, 0x00
+program size: 16 bytes
 ```
 
 ### Тестовая задача: унарный минус над вектором длины 9
